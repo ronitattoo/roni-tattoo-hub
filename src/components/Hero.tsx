@@ -1,60 +1,32 @@
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import roniLogo from "@/assets/roni-logo.png";
 
 const Hero = () => {
-  const scrollToPortfolio = () => {
-    window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
-  };
-
   return (
-    <section className="min-h-[80vh] flex items-center justify-center relative overflow-hidden py-12">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background" />
-      
-      <div className="relative z-10 flex flex-col items-center justify-center px-6 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8"
-        >
+    <section className="px-6 pt-28 pb-12 md:pt-36 md:pb-16">
+      <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
+        <div className="mb-6">
           <img 
             src={roniLogo} 
             alt="Roni Tattoo Artist Logo - Professional Tattoo Studio Erjon Lami" 
-            className="w-64 md:w-96 h-auto filter brightness-0 invert opacity-90"
+            className="w-32 md:w-40 h-auto filter brightness-0 invert opacity-80"
           />
-        </motion.div>
+        </div>
 
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-center"
-        >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            ERJON LAMI
+        <header>
+          <h1 className="font-editorial text-5xl md:text-7xl lg:text-8xl font-normal leading-none text-foreground mb-5">
+            Erjon Lami
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-2 font-semibold">
-            Roni Tattoo Artist | Professional Tattoo Artist
+          <p className="text-sm text-foreground mb-6">
+            Roni Tattoo Artist
           </p>
-          <p className="text-base md:text-lg text-muted-foreground/90 mb-2">
+          <div className="w-8 h-px bg-primary mx-auto mb-6" aria-hidden="true" />
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-2">
             Realistic Black & Grey Tattoos • Neo-Traditional Designs
           </p>
-          <p className="text-sm md:text-base text-muted-foreground/80">
-            International Tattoo Studio | Piraeus, Greece
+          <p className="text-xs md:text-sm text-muted-foreground">
+            Piraeus, Greece
           </p>
-        </motion.header>
-
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          onClick={scrollToPortfolio}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
-          aria-label="Scroll down to view tattoo portfolio"
-        >
-          <ChevronDown className="w-8 h-8 text-primary" />
-        </motion.button>
+        </header>
       </div>
     </section>
   );

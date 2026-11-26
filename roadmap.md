@@ -1,0 +1,3 @@
+- [x] Refine typography, navigation and introductory layout.
+- [x] Give the video gallery more space and remove distracting effects.
+- [x] Verify mobile/desktop appearance and video opening; save changes.

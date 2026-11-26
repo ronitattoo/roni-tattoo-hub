@@ -51,8 +51,12 @@ const Index = () => {
         <Hero />
         <section
           aria-label="Tattoo Portfolio Gallery - Latest TikTok videos"
-          className="px-4 pb-16"
+          className="max-w-7xl mx-auto px-4 sm:px-8 pb-28"
         >
+          <header className="border-t border-border pt-6 mb-6 flex items-end justify-between gap-4">
+            <h2 className="font-editorial text-3xl md:text-4xl font-normal">Selected work</h2>
+            <span className="text-xs text-muted-foreground pb-1">Tattoo portfolio</span>
+          </header>
           {loading && (
             <div className="h-64 flex items-center justify-center text-muted-foreground">
               Loading latest TikTok videos…
@@ -73,7 +77,7 @@ const Index = () => {
             </div>
           )}
           {!loading && videos.length > 0 && (
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-1">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 md:gap-3">
               {videos.map((video) => (
                 <PortfolioCard
                   key={video.id}

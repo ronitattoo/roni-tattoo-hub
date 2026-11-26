@@ -3,17 +3,19 @@ import { Button } from "@/components/ui/button";
 
 const SocialLinks = () => {
   return (
-    <aside className="fixed bottom-8 right-8 z-40 flex flex-col gap-3" aria-label="Social media links">
+    <aside className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex gap-2" aria-label="Social media links">
       <a
         href="https://www.tiktok.com/@ronitattoo_artist"
         target="_blank"
         rel="noopener noreferrer"
         className="transition-smooth"
         aria-label="Follow Roni Tattoo Artist on TikTok"
+        title="TikTok"
       >
         <Button
           size="lg"
-          className="rounded-full w-14 h-14 gradient-primary glow-effect hover:scale-110 transition-smooth"
+          variant="outline"
+          className="rounded-full w-10 h-10 p-0 border-border bg-background hover:bg-secondary hover:text-foreground"
         >
           <svg
             className="h-6 w-6"
@@ -33,10 +35,12 @@ const SocialLinks = () => {
         rel="noopener noreferrer"
         className="transition-smooth"
         aria-label="Follow Roni Tattoo Artist on Instagram"
+        title="Instagram"
       >
         <Button
           size="lg"
-          className="rounded-full w-14 h-14 gradient-primary glow-effect hover:scale-110 transition-smooth"
+          variant="outline"
+          className="rounded-full w-10 h-10 p-0 border-border bg-background hover:bg-secondary hover:text-foreground"
         >
           <Instagram className="h-6 w-6" aria-hidden="true" />
         </Button>

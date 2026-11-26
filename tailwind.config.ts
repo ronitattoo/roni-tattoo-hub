@@ -13,7 +13,12 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        editorial: ["var(--font-editorial)"],
+        sans: ["var(--font-body)"],
+      },
       colors: {
+        player: "hsl(var(--player))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

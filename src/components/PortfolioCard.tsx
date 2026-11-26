@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -42,38 +42,34 @@ const PortfolioCard = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <motion.article
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          className="relative aspect-square w-full overflow-hidden bg-muted cursor-pointer group border border-border"
+        <Button
+          variant="ghost"
+          aria-label={`Watch ${title}`}
+          className="relative aspect-square w-full h-auto p-0 rounded-none overflow-hidden bg-muted group hover:bg-muted focus-visible:ring-offset-2"
         >
           {coverImageUrl ? (
             <img
               src={coverImageUrl}
               alt={title}
               loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover"
             />
           ) : (
-            <div className="absolute inset-0 gradient-primary opacity-60" />
+            <div className="absolute inset-0 bg-secondary" />
           )}
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-            <div className="w-12 h-12 rounded-full bg-primary/90 flex items-center justify-center shadow-lg backdrop-blur-sm">
-              <Play className="w-5 h-5 text-primary-foreground fill-current ml-0.5" />
+          <div className="absolute inset-0 bg-player/10 group-hover:bg-player/0 transition-colors">
+            <div className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-player/60 flex items-center justify-center">
+              <Play className="w-3 h-3 text-foreground fill-current ml-0.5" />
             </div>
           </div>
-        </motion.article>
+        </Button>
       </DialogTrigger>
       <DialogContent variant="full">
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        <div className="relative w-full h-full bg-black">
+        <div className="relative w-full h-full bg-player">
           <iframe
             src={playerUrl}
             title={title}
